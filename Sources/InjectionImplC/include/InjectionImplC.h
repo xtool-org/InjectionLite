@@ -3,7 +3,7 @@
 //
 //  Created by John Holdsworth on 13/03/2023.
 //
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 #import <Foundation/Foundation.h>
 #ifndef APP_NAME
 #define APP_NAME "InjectionLite"

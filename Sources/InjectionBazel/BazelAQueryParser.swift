@@ -5,10 +5,10 @@
 //  Bazel AQuery parser implementing LiteParser protocol for hot reloading
 //
 
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 import Foundation
 #if canImport(PopenD)
-@_exported import PopenD
+@_exported import Popen
 #else
 @_exported import Popen
 #endif
@@ -29,7 +29,7 @@ public protocol LiteParser {
 #if os(macOS)
 #if canImport(InjectionImpl)
 import InjectionImpl
-import DLKitD
+import DLKit
 #endif
 
 public class BazelAQueryParser: LiteParser {

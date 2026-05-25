@@ -10,7 +10,7 @@
 //  Created by John Holdsworth on 09/11/2024.
 //
 
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 import Foundation
 
 open class InjectionBase: NSObject {

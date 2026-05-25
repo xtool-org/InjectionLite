@@ -7,7 +7,7 @@
 // 
 //  Created by John Holdsworth on 25/02/2023.
 //
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 #import "InjectionImplC.h"
 #import <XCTest/XCTest.h>
 #import <objc/runtime.h>

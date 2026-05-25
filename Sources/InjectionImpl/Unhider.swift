@@ -11,11 +11,11 @@
 //  of a project so code which uses a default argument is able to inject.
 //
 
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 import Foundation
 #if SWIFT_PACKAGE
-import DLKitD
-import PopenD
+import DLKit
+import Popen
 #elseif INJECTION_NEXT_APP
 import Fortify
 import DLKit

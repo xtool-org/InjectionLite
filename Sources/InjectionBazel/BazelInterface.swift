@@ -5,7 +5,7 @@
 //  Bazel build system interface for hot reloading support
 //
 
-#if (DEBUG || !SWIFT_PACKAGE) && os(macOS)
+#if (!DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE) && os(macOS)
 import Foundation
 #if canImport(InjectionImpl)
 import InjectionImplC

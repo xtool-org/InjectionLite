@@ -13,13 +13,13 @@
 //  This isn't an easy peice of code to understand but you shouldn't need to.
 //
 
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 import Foundation
-#if canImport(SwiftRegexD)
+#if canImport(SwiftRegex)
 import InjectionImplC
-import SwiftRegexD
-import fishhookD
-import DLKitD
+import SwiftRegex
+import fishhook
+import DLKit
 #endif
 
 private struct ViewBodyKeyPaths {
@@ -37,7 +37,7 @@ private struct ViewBodyKeyPaths {
     static var injectionNumber: Int { Reloader.injectionNumber }
     nonisolated(unsafe)
     static var lastInjectionNumber = injectionNumber
-    #if canImport(DLKitD)
+    #if canImport(DLKit)
     static func log(_ what: Any...) { InjectionImpl.log(what) }
     nonisolated(unsafe)
     static var detail = InjectionImpl.detail

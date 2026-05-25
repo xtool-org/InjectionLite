@@ -8,12 +8,12 @@
 //  New implementation of injecting methods in generic classes.
 //
 
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 import Foundation
 import os.lock
-#if canImport(DLKitD)
-import fishhookD
-import DLKitD
+#if canImport(DLKit)
+import fishhook
+import DLKit
 #endif
 
 private typealias ClassMetaData = UnsafeRawPointer

@@ -9,11 +9,11 @@
 //
 //  Created by John Holdsworth on 25/02/2023.
 //
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 import Foundation
 #if canImport(InjectionImplC)
 import InjectionImplC
-import DLKitD
+import DLKit
 #endif
 
 @objc public protocol SwiftInjected {

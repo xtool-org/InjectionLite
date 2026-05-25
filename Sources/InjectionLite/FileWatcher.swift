@@ -12,7 +12,7 @@
 //  backdating the event stream to just before the app launched.
 //  This class is "showing its age".
 //
-#if DEBUG || !SWIFT_PACKAGE
+#if !DEBUG_ONLY || DEBUG || !SWIFT_PACKAGE
 import Foundation
 
 public class FileWatcher: NSObject {

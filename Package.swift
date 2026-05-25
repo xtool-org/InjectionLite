@@ -1,4 +1,4 @@
-// swift-tools-version:5.0
+// swift-tools-version:6.1
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -19,6 +19,10 @@ let package = Package(
             name: "InjectionImpl",
             targets: ["InjectionImpl"]),
     ],
+    traits: [
+        "DEBUG_ONLY",
+        .default(enabledTraits: ["DEBUG_ONLY"]),
+    ],
     dependencies: [
         // Dependencies declare other packages that this package depends on.
         // Abstraction for performing shell command to grep logs and recompile.
@@ -38,20 +42,19 @@ let package = Package(
         .target(
             name: "InjectionLite",
             dependencies: ["InjectionImpl", "InjectionBazel",
-                // DEBUG_ONLY version of abstraction for popen().
-                .product(name: "PopenD", package: "Popen")]),
+                .product(name: "Popen", package: "Popen")]),
         // Implementation of "Swizzling for Swift" using interposing et all.
         .target(
             name: "InjectionImpl",
             dependencies: ["InjectionImplC",
-                .product(name: "PopenD", package: "Popen"),
-                .product(name: "DLKitD", package: "DLKit"), // DEBUG_ONLY versions
-                .product(name: "SwiftRegexD", package: "SwiftRegex")]),
+                .product(name: "Popen", package: "Popen"),
+                .product(name: "DLKit", package: "DLKit"),
+                .product(name: "SwiftRegex", package: "SwiftRegex5")]),
         // Boots up standalone injection on load for InjectionLite product
         .target(
             name: "InjectionBazel", dependencies: ["InjectionImpl",
-                .product(name: "DLKitD", package: "DLKit"),
-                .product(name: "PopenD", package: "Popen")]),
+                .product(name: "DLKit", package: "DLKit"),
+                .product(name: "Popen", package: "Popen")]),
         .target(
             name: "InjectionImplC"),
         // Yes, there are tests.
@@ -61,5 +64,5 @@ let package = Package(
             linkerSettings: [.unsafeFlags([
                 "-Xlinker", "-interposable"])])
     ],
-    swiftLanguageVersions: [.v5]
+    swiftLanguageModes: [.v5]
 )
